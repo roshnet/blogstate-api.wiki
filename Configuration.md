@@ -42,27 +42,52 @@ root
 mypassword
 blogstate
 ```
-
 Of course yours will have different values, but the same structure.
 
-
-#### Creating `api/.env` file
+#### Creating the `api/.env` file
 
 Like before, `cd` into the `api/` directory, and type `touch .env`. This creates a blank `.env` file, which you
 can open in your favourite text editor.
 Once done, enter a random string in it at the very start of the file. It literally can be "anything" you like,
 and of any length.
 
-### Creating the database
+All incoming requests will be checked for this token (aka authentication token). The request will be processed only if it contains the authentication token.
 
-Now we have (hopefully) set up the connection variables. Let's create the database and tables so that it can store and read information.
+### 2. Setting up the database
+
+Now, we need to create a new database on our local machine. This is where all data lives - user credentials, blog posts, and so on.
+
+#### Creating the database
+
+The first thing here is to enter the MySQL console via the terminal (or in a GUI way like MySQL Workbench, phpmyadmin etc).
+To keep things minimal, let's create the database via the command line.
+
+Open up the terminal, type:
+```sh
+$ mysql -u root -p
+```
+and enter your MySQL password.
+
+> If you're having trouble remembering your MySQL installation password, try looking up the Internet about it,
+or follow [this article](https://www.howtoforge.com/setting-changing-resetting-mysql-root-passwords).
+
+Next, the MySQL console should open up.
+Inside it, type the following couple of lines:
+```mysql
+> CREATE DATABASE `blogstate`;
+> exit;
+```
+
+This creates an empty database on your system, ready to be filled with tables to store information.
+
+#### Creating tables
 
 Make sure you are in the project root. Enter the Python console from here.
 ```sh
 $ python
 ```
 
-This opens up the Python interpreter. This is where peewee does it's work.
+This opens up the Python interpreter. This is where peewee makes things easy.
 
 ```py
 >>> from api.models import *
@@ -70,13 +95,18 @@ This opens up the Python interpreter. This is where peewee does it's work.
 ```
 
 > The `db.connect()` command must run successfully, and return `True` in the console. If that's not the
-case, there's perhaps an error in the cerdentials in the `database/.env` file. Modify them to the correct
-values, and we're good to go.
+case, there's perhaps an error in the credentials in the `database/.env` file. Modify them to the correct
+values, and you're good to go.
 
 ```py
 >>> db.connect()
-# should return True
+# should return True.
+# If it doesn't, go back and fix possible issues.
 
->>> 
+>>> db.create_tables([Credentials, Posts])
+>>> exit()
 ```
 
+Done! Now, you have a database and tables configured properly.
+
+Now, fire up any REST client (Insomnia, Postman), and read ahead to create some posts.
