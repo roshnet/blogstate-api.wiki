@@ -80,7 +80,7 @@ Inside it, type the following couple of lines:
 
 This creates an empty database on your system, ready to be filled with tables to store information.
 
-#### Creating tables
+#### Creating tables inside the database
 
 Make sure you are in the project root. Enter the Python console from here.
 ```sh
